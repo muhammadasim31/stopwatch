@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopWatch</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(150deg, #77c5e7, #54c8ef, #2c5364);
+
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        .main-dic {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+
+            text-align: center;
+
+        }
+
+        #display {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .start {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .stop {
+            background: #f44336;
+            color: white;
+        }
+
+        .reset {
+            background: #555;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-dic">
+        <h1 id="stop">STOPWATCH</h1><br>
+        <div id="display">
+            <h2>00:00:00</h2>
+        </div><br>
+        <div class="btn">
+            <input type="button" class="start" onclick="start()" value="Start">
+            <input type="button" class="stop" onclick="stop()" value="Stop">
+            <input type="button" class="reset" onclick="reset()" value="Reset">
+        </div>
+    </div>
+</body>
+<script>
+    let timmer;
+    let second = 0, minute = 0, hours = 0;
+    let isrunning = false;
+    function updatedisplay() {
+        let h = hours < 10 ? +"0" + hours : hours;
+        let m = minute < 10 ? +"0" + minute : minute;
+        let s = second < 10 ? +"0" + second : second;
+        document.getElementById("display").textContent = `${h}:${m}:${s}`;
+    }
+
+    function start() {
+        if (!isrunning) {
+            running = true;
+            timer = setInterval(() => {
+                second++;
+                if (second === 60) {
+                    second = 0;
+                    minute++;
+                }
+                if (minute === 60) {
+                    minute = 0;
+                    hours++;
+                }
+                updatedisplay();
+            }, 1000);
+        }
+    }
+    function stop() {
+        isrunning = false;
+        clearInterval(timer);
+    }
+
+    function reset() {
+        isrunning = false;
+        clearInterval(timer);
+        second = 0; minute = 0; hours = 0;
+        updatedisplay();
+    }
+
+</script>
+
+</html>
